@@ -300,6 +300,7 @@ These examples use the same footer syntax. Relationship and attribution tokens a
 
 | Footer | What it communicates |
 | --- | --- |
+| `Status: …` | Reports the current state of the work, for example `Status: In review`. The project chooses the wording. |
 | `Blocked-by: #56` | Work cannot proceed until the blocker is removed. |
 | `Depends-on: #56` | The outcome requires another change. |
 | `Related-to: #56` | The work shares context with another issue. |
