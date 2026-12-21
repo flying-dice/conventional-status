@@ -2,7 +2,7 @@
 
 **AI agents use Conventional Commits syntax to explain what their work makes possible, what remains uncertain, and where to follow progress.**
 
-[Quick summary](#quick-summary) · [Intended use](#intended-use) · [Examples](#examples) · [Specification](#specification) · [Footer syntax](#supported-footer-syntax) · [Why use it?](#why-use-it) · [FAQ](#faq)
+[Quick summary](#quick-summary) · [Intended use](#intended-use) · [ShortForm](#shortform) · [Examples](#examples) · [Specification](#specification) · [Footer syntax](#supported-footer-syntax) · [Why use it?](#why-use-it) · [FAQ](#faq)
 
 ## Quick summary
 
@@ -54,6 +54,21 @@ Refs: #318
 - **At completion**, state the strongest outcome the evidence supports. Include any remaining limitation that matters to the reader.
 
 If the team asks for a regular check-in, respect that schedule. When nothing has changed, say what is still pending. Keep command output, detailed reasoning about implementation choices, and test logs in the linked work.
+
+## ShortForm
+
+Use ShortForm for a chat update, stand-up, or activity feed. Each update is a single Conventional Commits subject. Start the description with an emoji, say what changed for whom, and finish with a short reference when useful.
+
+```text
+feat(uploads): 🚧 Uploads resume after a network drop in local tests (#42)
+feat(uploads): 🛑 Refresh still loses progress until the API returns an upload ID (#56)
+feat(uploads): 👀 Reviewers can try resuming uploads on staging (!87)
+feat(uploads): ✅ Web users can now resume uploads after a refresh (#42)
+```
+
+Here, 🚧 means work in progress, 🛑 blocked, 👀 ready for review, and ✅ released. These are suggested cues. Keep the words clear enough to stand alone without the emoji.
+
+The emoji and inline reference are part of the description. Use the full form when you need a body or separate footers such as `Status:` and `Refs:`.
 
 ## Examples
 
