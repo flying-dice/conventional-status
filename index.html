@@ -23,25 +23,31 @@ h3{margin-top:2em;line-height:1.3}blockquote{margin:1em 0;padding:1px 1.25em;bac
 <header><span>FLYING DICE</span><a href="https://github.com/flying-dice/conventional-status">GitHub ↗</a></header>
 <main>
 <h1 id="conventional-status">Conventional Status</h1>
-<p><strong>A convention for AI agents to explain what their work makes possible, what remains uncertain, and where to follow progress.</strong></p>
+<p><strong>AI agents use Conventional Commits syntax to explain what their work makes possible, what remains uncertain, and where to follow progress.</strong></p>
 <p><a href="#quick-summary">Quick summary</a> · <a href="#intended-use">Intended use</a> · <a href="#examples">Examples</a> · <a href="#specification">Specification</a> · <a href="#why-use-it">Why use it?</a> · <a href="#faq">FAQ</a></p>
 <h2 id="quick-summary">Quick summary</h2>
-<pre class="text"><code><b>feat(uploads):</b> People can resume interrupted uploads on the web, even after a refresh. <span>(#42, !87)</span></code></pre>
-<p>Conventional Status gives each update a predictable shape. It borrows the type and scope from <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>. A commit records a change to a codebase. A status tells someone following the work <strong>what difference that change makes right now</strong>.</p>
-<pre class="text"><code>&lt;type&gt;[(&lt;scope&gt;)]: &lt;value statement&gt; (&lt;references&gt;)</code></pre>
-<p>The square brackets mark the optional part. In the example above, the four parts answer four questions.</p>
-<ul>
-<li><strong>Type</strong> — What kind of work is this? <code>feat</code> introduces a capability.</li>
-<li><strong>Scope</strong> — Where does it matter? <code>uploads</code> narrows the update to one part of the product.</li>
-<li><strong>Value statement</strong> — What can someone do now? A refresh no longer costs them the progress they made.</li>
-<li><strong>References</strong> — Where can I follow up? Issue <code>#42</code> tracks the outcome and merge request <code>!87</code> contains the change.</li>
-</ul>
-<p>Try reading the sentence without its references. Would a teammate understand why the work matters without opening a ticket?</p>
+<p>Conventional Status uses <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits 1.0.0</a> <strong>exactly as written</strong> to report progress. A commit explains a change to the codebase. A status explains what that work means for the people following it.</p>
+<pre class="text"><code><b>feat(uploads):</b> Web users can resume interrupted uploads on staging
+
+Refreshing the page used to discard every completed chunk. In staging,
+the browser now resumes from the last chunk the server acknowledged.
+
+Mobile uploads still restart after a refresh. The web change is ready
+for review.
+
+<span>Refs: #42</span>
+<span>Refs: !87</span></code></pre>
+<p>The same update can be as short as its subject.</p>
+<pre class="text"><code><b>feat(uploads):</b> Web users can resume interrupted uploads on staging</code></pre>
+<p>Use the <strong>description</strong> to express the value and its current state. Use the <strong>body</strong> for evidence, limitations, or a decision that needs attention. Use <strong>footers</strong> to connect the update to issues, pull requests, merge requests, or other context.</p>
+<p>A useful test is to read the subject on its own. Would a teammate understand why the work matters without opening a ticket?</p>
 <h2 id="intended-use">Intended use</h2>
 <p>Use Conventional Status when an AI agent reports on tracked work in a chat, issue, pull request, merge request, or project update. People can use the same format. The reader should be able to decide whether to wait, try something, review a change, or help resolve a blocker.</p>
 <p>An agent may read dozens of files, try several approaches, and make a series of commits before it learns something worth reporting. A single discovery can also warrant an update before the first line of code changes.</p>
 <p>For example, a support engineer following a report of missing invoices needs to know which customers are affected. Finding that every missing invoice was paid in a different currency gives them a way to identify those customers. That is useful progress even while the cause remains unknown.</p>
-<pre class="text"><code><b>bug(invoices):</b> The export omits invoices paid in a second currency. Single-currency exports passed the same check. <span>(#318)</span></code></pre>
+<pre class="text"><code><b>fix(invoices):</b> The export omits invoices paid in a second currency. Single-currency exports passed the same check.
+
+<span>Refs: #318</span></code></pre>
 <h3 id="when-to-send-an-update">When to send an update</h3>
 <ul>
 <li><strong>At the start</strong>, state the intended benefit if it helps establish what success means.</li>
@@ -53,93 +59,158 @@ h3{margin-top:2em;line-height:1.3}blockquote{margin:1em 0;padding:1px 1.25em;bac
 <p>If the team asks for a regular check-in, respect that schedule. When nothing has changed, say what is still pending. Keep command output, detailed reasoning about implementation choices, and test logs in the linked work.</p>
 <h2 id="examples">Examples</h2>
 <h3 id="one-feature-from-investigation-to-release">One feature from investigation to release</h3>
-<p>The type and scope stay the same throughout. Each sentence captures a different fact about the same outcome.</p>
+<p>The type and scope stay the same throughout. Each message captures a different fact about the same outcome.</p>
 <p><strong>Starting work</strong></p>
-<pre class="text"><code><b>feat(uploads):</b> The goal is to let people continue a large upload without resending completed chunks. <span>(#42)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> The goal is to let people continue a large upload without resending completed chunks.
+
+<span>Refs: #42</span></code></pre>
 <p><strong>Partial success</strong></p>
-<pre class="text"><code><b>feat(uploads):</b> In local tests, uploads resume after a network drop. Refreshing the page still loses progress. <span>(#42)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> Uploads resume after a network drop in local tests
+
+Refreshing the page still loses progress.
+
+<span>Refs: #42</span></code></pre>
 <p><strong>Blocked by another change</strong></p>
-<pre class="text"><code><b>feat(uploads):</b> After a refresh, the browser cannot find the previous upload until the API returns a stable upload ID. <span>(#42, #56)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> After a refresh, the browser cannot find the previous upload until the API returns a stable upload ID.
+
+<span>Refs: #42</span>
+<span>Refs: #56</span></code></pre>
 <p><strong>Ready for review</strong></p>
-<pre class="text"><code><b>feat(uploads):</b> Reviewers can now refresh the staging page mid-upload and see it continue from the last completed chunk. <span>(#42, !87)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> Reviewers can now refresh the staging page mid-upload and see it continue from the last completed chunk.
+
+<span>Refs: #42</span>
+<span>Refs: !87</span></code></pre>
 <p><strong>Merged, awaiting release</strong></p>
-<pre class="text"><code><b>feat(uploads):</b> Resume support has merged for web uploads. People on the current release still need to restart. <span>(#42, !87)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> Resume support has merged for web uploads
+
+People on the current release still need to restart.
+
+<span>Refs: #42</span>
+<span>Refs: !87</span></code></pre>
 <p><strong>Released</strong></p>
-<pre class="text"><code><b>feat(uploads):</b> People can now resume interrupted uploads on the web, even after a refresh. <span>(#42, !87)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> People can now resume interrupted uploads on the web, even after a refresh.
+
+<span>Refs: #42</span>
+<span>Refs: !87</span></code></pre>
 <h3 id="a-bug-fix-with-a-pull-request">A bug fix with a pull request</h3>
-<pre class="text"><code><b>bug(billing):</b> Retrying a payment after a timeout now produces a single invoice in staging. <span>(#91, PR #96)</span></code></pre>
+<pre class="text"><code><b>fix(billing):</b> Retrying a payment after a timeout now produces a single invoice in staging.
+
+<span>Refs: #91</span>
+<span>Refs: PR #96</span></code></pre>
 <h3 id="a-measured-improvement">A measured improvement</h3>
-<pre class="text"><code><b>perf(search):</b> Median search time fell from 1.2 s to 300 ms on the same 10,000-query staging benchmark. <span>(#18, !24)</span></code></pre>
+<pre class="text"><code><b>perf(search):</b> Median search time fell from 1.2 s to 300 ms on the same 10,000-query staging benchmark.
+
+<span>Refs: #18</span>
+<span>Refs: !24</span></code></pre>
 <h3 id="a-change-that-benefits-developers">A change that benefits developers</h3>
-<pre class="text"><code><b>docs(cli):</b> Two first-time contributors ran the sample app using only the revised quickstart. <span>(DEV-12, PR #31)</span></code></pre>
+<pre class="text"><code><b>docs(cli):</b> Two first-time contributors ran the sample app using only the revised quickstart.
+
+<span>Refs: DEV-12</span>
+<span>Refs: PR #31</span></code></pre>
 <h3 id="a-project-wide-update-without-a-scope">A project-wide update without a scope</h3>
-<pre class="text"><code><b>ci:</b> Contributors can now see which supported platforms failed directly in the pull request. <span>(#64)</span></code></pre>
+<pre class="text"><code><b>ci:</b> Contributors can now see which supported platforms failed directly in the pull request.
+
+<span>Refs: #64</span></code></pre>
 <h3 id="a-decision-that-needs-an-owner">A decision that needs an owner</h3>
-<pre class="text"><code><b>feat(exports):</b> Finance needs to choose the reporting time zone before we can assign midnight payments to the correct day. <span>(FIN-28, !93)</span></code></pre>
-<h3 id="a-breaking-change">A breaking change</h3>
-<pre class="text"><code><b>feat(api):</b> Clients testing v2 must send a currency code with each amount. Requests without one now fail validation. <span>(#71, PR #83)</span></code></pre>
+<pre class="text"><code><b>feat(exports):</b> Finance needs to choose the reporting time zone before we can assign midnight payments to the correct day.
+
+<span>Refs: FIN-28</span>
+<span>Refs: !93</span></code></pre>
+<h3 id="a-breaking-change-marked-in-the-subject">A breaking change marked in the subject</h3>
+<pre class="text"><code><b>feat(api)!:</b> Clients testing v2 must now supply a currency code with each amount</code></pre>
+<h3 id="a-breaking-change-with-a-multiline-footer">A breaking change with a multiline footer</h3>
+<pre class="text"><code><b>feat(api):</b> Clients can specify the currency of each payment in v2
+
+BREAKING CHANGE: Requests without a currency code now fail validation.
+Clients that relied on the account default must send that currency explicitly.
+<span>Refs: #71</span>
+<span>Refs: PR #83</span></code></pre>
+<h3 id="both-breaking-change-markers-and-a-hash-reference">Both breaking change markers and a hash reference</h3>
+<pre class="text"><code><b>feat(api)!:</b> The v2 payment endpoint now requires a currency code
+
+The sandbox accepts the new format. Production still runs v1.
+
+BREAKING CHANGE: Include a currency code with every amount sent to v2.
+<span>Refs #71</span></code></pre>
 <h3 id="a-rollback">A rollback</h3>
-<pre class="text"><code><b>bug(uploads):</b> We rolled back resume support after duplicate files appeared. Web users must restart interrupted uploads again. <span>(#42, !92)</span></code></pre>
+<pre class="text"><code><b>fix(uploads):</b> Web users must restart interrupted uploads again
+
+We rolled back resume support after duplicate files appeared.
+
+<span>Refs: #42</span>
+<span>Refs: !92</span></code></pre>
 <h2 id="specification">Specification</h2>
-<p>The terms <strong>MUST</strong>, <strong>MUST NOT</strong>, <strong>SHOULD</strong>, <strong>SHOULD NOT</strong>, and <strong>MAY</strong> follow <a href="https://www.rfc-editor.org/rfc/rfc2119">RFC 2119</a>. They distinguish requirements, recommendations, and options.</p>
-<h3 id="structure">Structure</h3>
-<ol type="1">
-<li>A status <strong>MUST</strong> occupy one logical line and describe one outcome. Visual wrapping is allowed. A report <strong>MAY</strong> contain several statuses, each on its own line.</li>
-<li>A status <strong>MUST</strong> begin with a type. An optional scope <strong>MAY</strong> follow immediately. The prefix <strong>MUST</strong> end with a colon followed by one space.</li>
-<li>The value statement <strong>MUST</strong> follow the prefix. One space and a parenthesised list of references <strong>MUST</strong> end the line. No punctuation follows the closing parenthesis.</li>
-</ol>
-<h3 id="type-and-scope">Type and scope</h3>
-<ol start="4" type="1">
-<li>A type <strong>MUST</strong> begin with a lowercase ASCII letter and contain only lowercase ASCII letters, digits, and hyphens. It describes the nature of the work. A stage such as <code>blocked</code> or <code>done</code> <strong>MUST NOT</strong> replace the type.</li>
-<li>Agents <strong>SHOULD</strong> use <code>feat</code> for a new capability and <code>bug</code> for incorrect behaviour under investigation or repair. Projects that use <code>fix</code> for bug fixes <strong>MAY</strong> retain that convention.</li>
-<li>Projects <strong>MAY</strong> define additional types. Common choices include <code>perf</code> for performance, <code>docs</code> for documentation, <code>test</code> for verification, <code>ci</code> for automation, and <code>refactor</code> for internal design improvements.</li>
-<li>A scope, when present, <strong>MUST</strong> be a non-empty name enclosed in parentheses immediately after the type. It <strong>MUST NOT</strong> contain parentheses or line breaks. It <strong>SHOULD</strong> use a familiar product, service, or component name.</li>
-<li>Updates about the same outcome <strong>SHOULD</strong> retain the same type and scope while the work progresses. If investigation changes the understanding of the problem, the agent <strong>MAY</strong> correct the classification.</li>
-</ol>
-<h3 id="value-statement">Value statement</h3>
-<ol start="9" type="1">
-<li>The statement <strong>MUST</strong> explain an intended benefit, an observed effect, a finding that changes what is known, or an obstacle to a specific outcome. A task title, ticket identifier, or activity report alone is insufficient.</li>
-<li>The statement <strong>SHOULD</strong> identify the affected people or systems and use language the intended audience understands. It <strong>MAY</strong> contain more than one sentence when a qualification matters.</li>
-<li>The agent <strong>MUST</strong> distinguish goals from observations. It <strong>MUST NOT</strong> imply that a change is available beyond the environment, release, or audience for which it has evidence.</li>
-<li>A measured claim <strong>MUST</strong> identify what was measured. A comparison <strong>SHOULD</strong> include a baseline, units, and enough context to interpret the result.</li>
-<li>A blocked update <strong>MUST</strong> identify the affected outcome and state what is needed to proceed, if known. If the cause is uncertain, the agent <strong>MUST NOT</strong> present a hypothesis as a confirmed cause.</li>
-<li>A change that requires action from existing users <strong>MUST</strong> explain who is affected and what they need to do. A rollback or correction <strong>MUST</strong> make the current behaviour clear.</li>
-</ol>
-<h3 id="references">References</h3>
-<ol start="15" type="1">
-<li>Each status <strong>MUST</strong> end with at least one real reference to tracked work. References <strong>MAY</strong> be issue keys, pull or merge request identifiers, discussion links, or other stable URLs.</li>
-<li>Multiple references <strong>MUST</strong> be separated by a comma and a space. The primary work item <strong>SHOULD</strong> come first, followed by related work and evidence. An agent <strong>MUST NOT</strong> invent identifiers.</li>
-<li>References <strong>MUST</strong> be unambiguous in the destination. Use project-qualified identifiers or full URLs when a short number could point to another repository. Preserve the case of identifiers.</li>
-<li>For plain-text parsing, the final parenthesised group <strong>MUST</strong> be reserved for references. Individual references <strong>MUST NOT</strong> contain literal parentheses or the separator sequence. Percent-encode these characters in URLs when necessary.</li>
-</ol>
-<h3 id="reporting-changes">Reporting changes</h3>
-<ol start="19" type="1">
-<li>An agent <strong>SHOULD</strong> issue a new status when the outcome, supporting evidence, remaining risk, or action required changes materially. It <strong>SHOULD NOT</strong> repeat an unchanged update unless a check-in was requested.</li>
-<li>If later evidence invalidates an earlier claim, the agent <strong>MUST</strong> correct it in the same reporting channel and reference the affected work. The correction <strong>SHOULD</strong> explain what readers can rely on now.</li>
-</ol>
+<p>The <a href="https://www.conventionalcommits.org/en/v1.0.0/#specification">Conventional Commits 1.0.0 specification</a> is the normative definition of the message format. Conventional Status adds <strong>no syntax, required fields, reserved types, or parsing rules</strong>. Use the same parser and the same configuration for both.</p>
+<p>The following guide summarises that specification. The guidance on reporting progress describes how to use the format.</p>
+<pre class="text"><code>&lt;type&gt;[optional scope][!]: &lt;description&gt;
+
+[optional body]
+
+[optional footer(s)]</code></pre>
+<p>The brackets indicate optional elements. The exclamation mark, when present, is literal.</p>
+<h3 id="type-scope-and-description">Type, scope, and description</h3>
+<p>Start with a type, optionally followed by a scope in parentheses. Put the breaking change marker, if needed, immediately before the colon. A space separates the colon from the description.</p>
+<p>Use <code>feat</code> for a new feature and <code>fix</code> for a bug fix. Other types are allowed, including <code>docs</code>, <code>perf</code>, <code>test</code>, <code>refactor</code>, and <code>ci</code>. A scope names the part of the codebase involved, as in <code>fix(billing)</code>.</p>
+<p>For a status, put the outcome in the description. If the fix has only been verified in staging, say so in the subject so that readers who see a preview understand its reach.</p>
+<h3 id="body">Body</h3>
+<p>Leave a blank line after the description before starting the body. The body is free-form and can span several paragraphs. It can stand alone without footers.</p>
+<pre class="text"><code><b>fix(billing):</b> Retrying a timed-out payment creates only one invoice in staging
+
+We reproduced the original failure by dropping the connection after
+the payment succeeded but before the browser received a response.
+
+The same test now produces one invoice across three retries.
+We have yet to verify retries from the mobile app.</code></pre>
+<h3 id="footers">Footers</h3>
+<p>Leave a blank line before the footer block, whether it follows the body or the subject directly. Each footer starts with a token. The separator is either a colon and space or a space and hash sign. Both forms below are valid.</p>
+<pre class="text"><code>Refs: #42
+<span>Refs #42</span></code></pre>
+<p>Use hyphens within a multiword token, as in <code>Reviewed-by</code>. The special token <code>BREAKING CHANGE</code> allows a space. A value can span several lines and include spaces. It continues until the next valid token and separator begin another footer or the message ends.</p>
+<pre class="text"><code><b>fix(search):</b> Results now match accented names in staging
+
+<span>Refs: SEARCH-12</span>
+Tested-by: Alex Rivera
+<span>Refs: !84</span></code></pre>
+<p><code>Refs</code> is a useful convention for linking tracked work. It is optional, can appear more than once, and has no prescribed position among footers. Use identifiers that readers can resolve in the current project, or full URLs when the work spans repositories.</p>
+<h3 id="breaking-changes">Breaking changes</h3>
+<p>Indicate an incompatible change with <code>!</code> in the prefix, a <code>BREAKING CHANGE: </code> footer describing the impact, or both. When the prefix is the only marker, the description explains the incompatibility. Any type can carry a breaking change.</p>
+<p>Conventional Commits treats the elements of the format case-insensitively except for the uppercase breaking change token. <code>BREAKING-CHANGE</code> and <code>BREAKING CHANGE</code> have the same meaning as footer tokens.</p>
+<h3 id="reporting-guidance">Reporting guidance</h3>
+<ul>
+<li><strong>Distinguish intent from evidence.</strong> Say what you aim to deliver, what you observed, and where it works. A successful staging test leaves production behaviour unverified.</li>
+<li><strong>Make measurements interpretable.</strong> Include the baseline, units, and relevant conditions when reporting an improvement.</li>
+<li><strong>Make blockers actionable.</strong> Explain the effect on the outcome and what would let work continue. Identify uncertainty when the cause is unknown.</li>
+<li><strong>Correct the record.</strong> If new evidence changes an earlier conclusion, tell the same audience what they can rely on now.</li>
+<li><strong>Link to real work.</strong> When references are available, include them as footers. Leave them out when there is nothing to link.</li>
+</ul>
 <h2 id="why-use-it">Why use it?</h2>
 <p>Consider two updates about the same piece of work.</p>
 <pre class="text"><code>Opened MR !87 for the upload retry story. All tests green.</code></pre>
-<pre class="text"><code><b>feat(uploads):</b> In staging, a network drop no longer restarts a large upload. A page refresh still does. <span>(#42, !87)</span></code></pre>
+<pre class="text"><code><b>feat(uploads):</b> In staging, a network drop no longer restarts a large upload. A page refresh still does.
+
+<span>Refs: #42</span>
+<span>Refs: !87</span></code></pre>
 <p>The first helps someone looking for the merge request. The second also tells a reviewer exactly what to try, gives support a limitation to communicate, and lets the person tracking delivery see what remains.</p>
-<p>Consistent prefixes let tools group work by area. Trailing references connect a short update to its history. The sentence in between carries the information a person needs to make a decision.</p>
+<p>Consistent prefixes let tools group work by area. References connect an update to its history. The description and body give readers the information they need to make a decision.</p>
 <h2 id="faq">FAQ</h2>
 <h3 id="how-does-this-relate-to-conventional-commits">How does this relate to Conventional Commits?</h3>
 <p>The two conventions can coexist. A commit might record the addition of a retry handler. A status can explain whether customers still lose progress. Several commits may produce one meaningful status, and a single commit may lead to separate updates as it reaches staging and production.</p>
 <h3 id="does-a-status-change-a-version-number-or-close-an-issue">Does a status change a version number or close an issue?</h3>
-<p>No. A status has no automatic release or workflow meaning. A tool can index the type, scope, and references, but it should consult the source system for the authoritative issue, merge, or deployment state.</p>
-<h3 id="why-keep-the-state-in-the-sentence">Why keep the state in the sentence?</h3>
-<p>A single label such as “done” cannot tell you that a fix is live for web users while mobile users are waiting for an update. The sentence can express both facts.</p>
+<p>No. Reporting a status does not itself create a commit or trigger a release. If you reuse a status as a commit message, your usual release automation applies. A tool can index the type, scope, and references, but it should consult the source system for the authoritative issue, merge, or deployment state.</p>
+<h3 id="where-does-the-current-state-belong">Where does the current state belong?</h3>
+<p>A single label such as “done” cannot tell you that a fix is live for web users while mobile users are waiting for an update. Put the most important distinction in the description and expand on it in the body.</p>
 <h3 id="what-if-there-is-no-customer-facing-change">What if there is no customer-facing change?</h3>
 <p>Name the person or system that benefits. A maintainer who can reproduce a failure, an operator who can restore a backup, or a build that catches an incompatible API change all count. If the benefit is still a prediction, say so.</p>
+<h3 id="can-i-use-an-existing-conventional-commits-parser">Can I use an existing Conventional Commits parser?</h3>
+<p>Yes. Pass it the entire message, including blank lines. Keep any project-specific lint rules separate from the format. A parser can identify a footer. It cannot verify that the referenced work shipped.</p>
 <h3 id="what-if-there-is-no-issue-yet">What if there is no issue yet?</h3>
-<p>Use a relevant pull request, merge request, or stable discussion link. If nothing tracks the work, give a plain-language update until a reference exists. Never create a fictional ticket to satisfy the format.</p>
+<p>Omit the footer, or link a relevant discussion or merge request. A subject alone is a complete message.</p>
 <h3 id="what-if-one-task-delivers-several-outcomes">What if one task delivers several outcomes?</h3>
-<p>Give independently useful outcomes separate lines. They can share a reference. Keep related qualifications together so the reader sees the limitation alongside the claim.</p>
+<p>Keep related results together in the body. If the outcomes deserve independent updates, send separate messages. They can reference the same issue.</p>
 <h3 id="how-should-an-agent-adopt-this-convention">How should an agent adopt this convention?</h3>
 <p>Add the following instruction to the project's agent guidance.</p>
 <blockquote>
-<p>When reporting tracked work, use Conventional Status. Write one line per outcome. Start with the type and optional scope, explain what has changed for whom and where it has been verified, then end with the relevant references. State any remaining limitation or decision. Report progress when the reader learns something useful.</p>
+<p>Use Conventional Commits 1.0.0 syntax for status updates. Describe the value of the work and its current state in the subject. Use the body when evidence, limitations, or next steps need explanation. Include relevant tracked work in Refs footers when available. Send an update when the reader learns something useful.</p>
 </blockquote>
 <h3 id="how-can-i-suggest-a-change">How can I suggest a change?</h3>
 <p><a href="https://github.com/flying-dice/conventional-status/issues/new">Open an issue on GitHub</a> with an example of an update the convention struggles to express and the wording you would prefer.</p>
