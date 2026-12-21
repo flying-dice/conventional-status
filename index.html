@@ -2,30 +2,69 @@
 <html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Conventional Status · Flying Dice</title>
 <style>
+:root{--ink:#17191d;--muted:#505866;--line:#e1e5eb;--blue:#174fc3;--paper:#f5f7fa}
 *{box-sizing:border-box}
-body{margin:0;background:#faf9f5;color:#162e30;font:18px/1.6 system-ui}
-main,header,footer{width:min(90%,840px);margin:auto}
-header,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font:bold 14px monospace;border-bottom:1px solid #ccd6ce}
-header span:before{content:"●";color:#088664;margin-right:10px}
-a{color:#006951;text-underline-offset:4px}
-h1{font-size:clamp(2.15rem,8vw,5.25rem);letter-spacing:-.069em;line-height:1.05;margin:1em 0 .35em}
-h1+p{font-size:clamp(1.16rem,3vw,1.55rem);max-width:42em;color:#415b5a}
-h1+p strong{font-weight:450}
-h1+p+p{font-size:16px;font-weight:650;word-spacing:3px}
-h2{border-top:1px solid #ccd6ce;padding-top:32px;margin-top:56px;letter-spacing:-.04em;font-size:2em}
-pre{background:#113738;color:#f3fffa;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:10px;font:16px/1.65 monospace}
-pre code{font:inherit}
-pre b{color:#78efbd}pre span{color:#ffcb86}
-li{padding:0 0 14px 6px}li::marker{color:#007454;font-weight:700}
-footer{margin-top:60px;border-top:1px solid #ccd6ce}
-h3{margin-top:2em;line-height:1.3}blockquote{margin:1em 0;padding:1px 1.25em;background:#e7f2ec;border-left:4px solid #088664}main{overflow-wrap:anywhere}h2,h3{scroll-margin-top:1em}
-.table-wrap{overflow:auto}table{width:100%;border-collapse:collapse;font-size:.92em;text-align:left}td,th{padding:.75em;border-bottom:1px solid #ccd6ce;vertical-align:top}th{background:#e7f2ec}td:first-child{min-width:10em}h4{font-size:1.1em;margin-top:2em}
+body{margin:0;color:var(--ink);background:white;font:17px/1.65 -apple-system,BlinkMacSystemFont,"Segoe UI",system-ui,sans-serif}
+a{color:var(--blue);text-underline-offset:.2em;text-decoration-thickness:1px}
+a:hover{text-decoration-thickness:2px}
+:focus-visible{outline:2px solid var(--blue);outline-offset:4px}
+header,footer,.layout{width:min(1060px,90%);margin:auto}
+header,footer{display:flex;align-items:center;justify-content:space-between;font-size:14px;font-weight:600;padding:20px 0}
+header{border-bottom:1px solid var(--line)}
+header span{display:flex;align-items:center;gap:10px}
+header span:before{content:"";width:22px;height:18px;background:linear-gradient(120deg,transparent 23%,var(--blue) 24% 39%,transparent 40% 54%,var(--blue) 55% 70%,transparent 71%)}
+header a,footer a,nav a{text-decoration:none}
+header a:hover,footer a:hover,nav a:hover{text-decoration:underline}
+.layout{display:grid;grid-template-columns:minmax(0,760px) 190px;justify-content:space-between;gap:6%;align-items:start;padding:64px 0 0}
+main{min-width:0;overflow-wrap:anywhere}
+nav{position:sticky;top:32px;display:grid;gap:10px;border-left:1px solid var(--line);padding-left:23px;font-size:14px}
+nav strong{margin-bottom:5px}
+nav a{color:var(--muted)}
+nav a:hover{color:var(--blue)}
+h1,h2,h3,h4{line-height:1.2;letter-spacing:-.035em;scroll-margin-top:24px;text-wrap:balance}
+h1{font-size:clamp(2.4rem,5vw,4rem);letter-spacing:-.055em;margin:0;line-height:1.08}
+h1+p{font-size:clamp(1.15rem,2vw,1.38rem);color:var(--muted);line-height:1.5;margin:20px 0 0}
+h1+p strong{font-weight:400}
+h2{font-size:2rem;margin:64px 0 20px;border-top:1px solid var(--line);padding-top:40px}
+h2:first-of-type{margin-top:40px}
+h3{font-size:1.38rem;margin:38px 0 14px}
+h4{font-size:1.1rem;margin:28px 0 12px;letter-spacing:-.015em}
+p{margin:0 0 18px}
+code{font: .89em/1.6 ui-monospace,SFMono-Regular,Consolas,monospace;background:var(--paper);padding:.12em .25em}
+pre{white-space:pre-wrap;overflow-wrap:anywhere;background:var(--paper);padding:20px 22px;margin:16px 0 26px;font-size:16px;line-height:1.55}
+pre code{padding:0;background:none}
+pre b{color:var(--blue)}pre span{color:#146958}
+ul{padding-left:1.25em}li{margin-bottom:12px}
+blockquote{border-left:3px solid var(--blue);margin:22px 0;padding-left:22px;color:var(--muted)}
+.table-wrap{overflow:auto;margin:22px 0}
+table{border-collapse:collapse;width:100%;text-align:left;font-size:15px}
+td,th{padding:12px 10px;border-bottom:1px solid var(--line);vertical-align:top;overflow-wrap:normal}
+th{background:var(--paper)}
+td:first-child{min-width:10em}
+footer{border-top:1px solid var(--line);margin-top:64px}
+@media(max-width:900px){
+.layout{display:flex;flex-direction:column;gap:0;padding-top:36px}
+main,nav{width:100%}
+nav{position:static;order:-1;border:0;padding:0 0 32px;display:flex;flex-wrap:wrap;gap:6px 18px}
+nav strong{display:none}
+nav a{color:var(--blue)}
+}
+@media(max-width:560px){
+body{font-size:16px}
+h2{font-size:1.65rem;margin-top:44px;padding-top:28px}
+pre{padding:15px;font-size:15px}
+td,th{padding:9px 5px;font-size:13px;overflow-wrap:anywhere}
+td:first-child{min-width:0;width:31%}
+table{table-layout:fixed}
+th:nth-child(3),th:nth-child(4){width:18%}
+}
+@media print{nav,header,footer{display:none}.layout{display:block;width:100%;padding:0}pre,tr{break-inside:avoid}}
 </style>
-<header><span>FLYING DICE</span><a href="https://github.com/flying-dice/conventional-status">GitHub ↗</a></header>
-<main>
+<header><span>Flying Dice</span><a href="https://github.com/flying-dice/conventional-status">GitHub</a></header>
+<div class="layout"><main>
 <h1 id="conventional-status">Conventional Status</h1>
 <p><strong>AI agents use Conventional Commits syntax to explain what their work makes possible, what remains uncertain, and where to follow progress.</strong></p>
-<p><a href="#quick-summary">Quick summary</a> · <a href="#intended-use">Intended use</a> · <a href="#examples">Examples</a> · <a href="#specification">Specification</a> · <a href="#supported-footer-syntax">Footer syntax</a> · <a href="#why-use-it">Why use it?</a> · <a href="#faq">FAQ</a></p>
+
 <h2 id="quick-summary">Quick summary</h2>
 <p>Conventional Status uses <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits 1.0.0</a> <strong>exactly as written</strong> to report progress. A commit explains a change to the codebase. A status explains what that work means for the people following it.</p>
 <pre class="text"><code><b>feat(uploads):</b> Web users can resume interrupted uploads on staging
@@ -314,4 +353,10 @@ still need to restart interrupted uploads.
 </blockquote>
 <h3 id="how-can-i-suggest-a-change">How can I suggest a change?</h3>
 <p><a href="https://github.com/flying-dice/conventional-status/issues/new">Open an issue on GitHub</a> with an example of an update the convention struggles to express and the wording you would prefer.</p>
-</main><footer>Conventional Status<a href="#conventional-status">Back to top ↑</a></footer></html>
+</main><nav aria-label="On this page"><strong>On this page</strong><a href="#quick-summary">Quick summary</a>
+<a href="#intended-use">Intended use</a>
+<a href="#examples">Examples</a>
+<a href="#specification">Specification</a>
+<a href="#supported-footer-syntax">Footer syntax</a>
+<a href="#why-use-it">Why use it?</a>
+<a href="#faq">FAQ</a></nav></div><footer>Conventional Status<a href="#conventional-status">Back to top</a></footer></html>
