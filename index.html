@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Conventional Status · Flying Dice</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#faf9f5;color:#162e30;font:18px/1.6 system-ui}
+main,header,footer{width:min(90%,840px);margin:auto}
+header,footer{display:flex;justify-content:space-between;align-items:center;padding:24px 0;font:bold 14px monospace;border-bottom:1px solid #ccd6ce}
+header span:before{content:"●";color:#088664;margin-right:10px}
+a{color:#006951;text-underline-offset:4px}
+h1{font-size:clamp(2.15rem,8vw,5.25rem);letter-spacing:-.069em;line-height:1.05;margin:1em 0 .35em}
+h1+p{font-size:clamp(1.16rem,3vw,1.55rem);max-width:42em;color:#415b5a}
+h1+p strong{font-weight:450}
+h1+p+p{font-size:16px;font-weight:650;word-spacing:3px}
+h2{border-top:1px solid #ccd6ce;padding-top:32px;margin-top:56px;letter-spacing:-.04em;font-size:2em}
+pre{background:#113738;color:#f3fffa;white-space:pre-wrap;overflow-wrap:anywhere;padding:22px;border-radius:10px;font:16px/1.65 monospace}
+pre code{font:inherit}
+pre b{color:#78efbd}pre span{color:#ffcb86}
+li{padding:0 0 14px 6px}li::marker{color:#007454;font-weight:700}
+footer{margin-top:60px;border-top:1px solid #ccd6ce}
+</style>
+<header><span>FLYING DICE</span><a href="https://github.com/flying-dice/conventional-status">GitHub ↗</a></header>
+<main>
+<h1 id="conventional-status">Conventional Status</h1>
+<p><strong>A one-line convention for AI agents to report what’s changing, who benefits, and where to follow the work.</strong></p>
+<p><a href="#quick-summary">Quick summary</a> · <a href="#examples">Examples</a> · <a href="#specification">Specification</a> · <a href="#faq">FAQ</a></p>
+<h2 id="quick-summary">Quick summary</h2>
+<pre class="text"><code><b>feat(uploads):</b> People can now resume interrupted uploads on the web. <span>(#42, !87)</span></code></pre>
+<p>Conventional Status borrows the type and scope from <a href="https://www.conventionalcommits.org/en/v1.0.0/">Conventional Commits</a>. The rest of the line answers one question for the reader — <strong>what difference does this work make right now?</strong></p>
+<pre class="text"><code>&lt;type&gt;[(&lt;scope&gt;)]: &lt;value statement&gt; (&lt;references&gt;)</code></pre>
+<p>Remove the references and read the sentence aloud. If all you learn is that an agent opened a merge request, ran tests, or finished a ticket, say what that work makes possible.</p>
+<h2 id="examples">Examples</h2>
+<h3 id="one-outcome-as-the-work-progresses">One outcome as the work progresses</h3>
+<p><strong>In progress</strong></p>
+<pre class="text"><code><b>feat(uploads):</b> Web uploads resume after a network drop in local tests. Refreshing still loses progress. <span>(#42)</span></code></pre>
+<p><strong>Blocked</strong></p>
+<pre class="text"><code><b>feat(uploads):</b> Resuming after a refresh is blocked until the API returns an upload ID. <span>(#42, #56)</span></code></pre>
+<p><strong>In review</strong></p>
+<pre class="text"><code><b>feat(uploads):</b> On staging, people can resume uploads after a refresh. The change is in review. <span>(#42, !87)</span></code></pre>
+<p><strong>Released</strong></p>
+<pre class="text"><code><b>feat(uploads):</b> People can now resume interrupted uploads on the web, even after a refresh. <span>(#42, !87)</span></code></pre>
+<h3 id="more-kinds-of-value">More kinds of value</h3>
+<pre class="text"><code><b>bug(billing):</b> Retrying a payment no longer creates a second invoice. <span>(#91, PR #96)</span>
+<b>perf(search):</b> Median search time fell from 1.2 s to 300 ms in the staging benchmark. <span>(#18, !24)</span>
+<b>docs(cli):</b> New contributors can run their first app using the quickstart alone. <span>(DEV-12, PR #31)</span></code></pre>
+<h2 id="specification">Specification</h2>
+<ol type="1">
+<li>Each update <strong>MUST</strong> describe one outcome on one line.</li>
+<li>Start with a lowercase <strong>type</strong> describing the work, such as <code>feat</code>, <code>bug</code>, <code>perf</code>, or <code>docs</code>. Projects <strong>MAY</strong> define other types.</li>
+<li>An optional <strong>scope</strong> in parentheses names the affected area. Follow the prefix with a colon and a space.</li>
+<li>The <strong>value statement</strong> <strong>MUST</strong> describe a capability, a problem under investigation or resolved, or a measurable effect. Name the beneficiary when it helps the reader.</li>
+<li>The agent <strong>MUST</strong> distinguish intended, verified, and released outcomes. Say where a result was observed. If blocked, name the impact and what would unblock it.</li>
+<li>End with one or more <strong>references</strong> in parentheses, separated by commas. Put the tracked issue first when available, followed by related issues, pull requests, or merge requests. Use real identifiers or links.</li>
+<li>Agents <strong>SHOULD</strong> post when the outcome, evidence, or blocker changes. Skip updates that only repeat the last status.</li>
+</ol>
+<h2 id="faq">FAQ</h2>
+<p><strong>What if the work has just started?</strong></p>
+<p>State the intended benefit and make the uncertainty explicit.</p>
+<pre class="text"><code><b>bug(checkout):</b> Investigating how to keep shoppers’ baskets intact when they sign in. <span>(#73)</span></code></pre>
+<p><strong>Should the type change to <code>blocked</code> or <code>done</code>?</strong></p>
+<p>Keep the type stable. A feature is still a feature while blocked. The sentence tells readers where it stands.</p>
+</main><footer>Conventional Status<a href="#conventional-status">Back to top ↑</a></footer></html>
