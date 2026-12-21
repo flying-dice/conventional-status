@@ -2,7 +2,7 @@
 
 **AI agents use Conventional Commits syntax to explain what their work makes possible, what remains uncertain, and where to follow progress.**
 
-[Quick summary](#quick-summary) · [Intended use](#intended-use) · [Examples](#examples) · [Specification](#specification) · [Why use it?](#why-use-it) · [FAQ](#faq)
+[Quick summary](#quick-summary) · [Intended use](#intended-use) · [Examples](#examples) · [Specification](#specification) · [Footer syntax](#supported-footer-syntax) · [Why use it?](#why-use-it) · [FAQ](#faq)
 
 ## Quick summary
 
@@ -258,6 +258,57 @@ Refs: !84
 ```
 
 `Refs` is a useful convention for linking tracked work. It is optional, can appear more than once, and has no prescribed position among footers. Use identifiers that readers can resolve in the current project, or full URLs when the work spans repositories.
+
+### Supported footer syntax
+
+A footer can describe a relationship or trigger an action. Conventional Commits defines how to write it. The platform reading the message decides what happens next.
+
+#### Issue references and closing keywords
+
+The table shows **automatic issue closure** under the default settings. The closing verbs have the same effect wherever supported. Choose the one that best describes the outcome.
+
+| Footer | Intended meaning | GitHub | GitLab |
+| --- | --- | --- | --- |
+| `Refs: #42` | Reference ongoing work | No | No |
+| `Closes #42` | Complete an issue | Yes | Yes |
+| `Fixes #42` | Correct a defect | Yes | Yes |
+| `Resolves #42` | Resolve a problem | Yes | Yes |
+| `Implements #42` | Deliver a requirement | No | Yes |
+
+Both platforms recognise `close`, `closes`, `closed`, `fix`, `fixes`, `fixed`, `resolve`, `resolves`, and `resolved`. GitLab also recognises `closing`, `fixing`, `resolving`, `implement`, `implements`, `implemented`, and `implementing`.
+
+Use `Refs` for progress reports. A closing keyword in a chat message or ordinary issue comment does not close an issue. In a commit message or a pull or merge request description, it can close the issue when the change reaches the default branch. Check the intended effect before copying a status into one of those places.
+
+```text
+feat(uploads): Web users can resume uploads after a refresh
+
+The browser resumes from the last completed chunk. Mobile users
+still need to restart interrupted uploads.
+
+Closes #42
+Refs: #43
+Refs: !87
+```
+
+Here, the web change completes issue #42. Mobile work remains open in #43, and !87 identifies the GitLab merge request. To close several issues across both platforms, repeat the keyword for each issue on its own line. For another repository, use a qualified reference such as `Refs: owner/repository#42`. The colon form also works for references that do not start with a hash, such as `Refs: !87`.
+
+See [GitHub’s closing keywords](https://docs.github.com/en/issues/tracking-your-work-with-issues/using-issues/linking-a-pull-request-to-an-issue) and [GitLab’s closing patterns](https://docs.gitlab.com/user/project/issues/managing_issues/#closing-issues-automatically). GitLab Self-Managed administrators can customise the pattern, and projects can disable automatic closure.
+
+#### Relationships, attribution, and compatibility
+
+These examples use the same footer syntax. Relationship and attribution tokens are optional conventions. Do not assume they create tracker relationships, grant approval, or verify a test run.
+
+| Footer | What it communicates |
+| --- | --- |
+| `Blocked-by: #56` | Work cannot proceed until the blocker is removed. |
+| `Depends-on: #56` | The outcome requires another change. |
+| `Related-to: #56` | The work shares context with another issue. |
+| `Supersedes: #56` | This work replaces an earlier approach. |
+| `Reviewed-by: Alex Rivera` | Alex reviewed the change. |
+| `Tested-by: Sam Chen` | Sam tested the change. |
+| `BREAKING CHANGE: Send a currency code with every amount.` | Existing clients must change how they submit amounts. |
+
+Only credit people for reviews or tests they actually performed. The breaking change footer has a defined meaning in Conventional Commits and may affect release automation.
 
 ### Breaking changes
 
